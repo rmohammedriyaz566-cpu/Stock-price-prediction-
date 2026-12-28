@@ -64,7 +64,7 @@ def live_panel():
 
     if not intraday.empty:
         st.subheader("Latest session")
-                st.line_chart(intraday["Close"].reset_index(drop=True))
+        st.line_chart(intraday["Close"].reset_index(drop=True))
 
 
 live_panel()
