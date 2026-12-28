@@ -1,6 +1,6 @@
 import streamlit as st
 import yfinance as yf
-
+import altair as alt
 import model as m
 
 st.set_page_config(page_title="Live stock predictor", page_icon="📈", layout="wide")
@@ -62,9 +62,15 @@ def live_panel():
     st.caption(f"Prediction is for the trading session after {df.index[-1]:%d %b %Y}. "
                "Yahoo data can be delayed.")
 
-    if not intraday.empty:
+        if not intraday.empty:
         st.subheader("Latest session")
-        st.line_chart(intraday["Close"].reset_index(drop=True))
+        data = intraday["Close"].reset_index(drop=True).reset_index()
+        data.columns = ["Minute", "Price"]
+        chart = alt.Chart(data).mark_line(point=True).encode(
+            x="Minute:Q",
+            y=alt.Y("Price:Q", scale=alt.Scale(zero=False)),
+        )
+        st.altair_chart(chart)
 
 
 live_panel()
