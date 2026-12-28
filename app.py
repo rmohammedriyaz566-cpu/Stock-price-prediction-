@@ -82,5 +82,11 @@ y.metric("Error if 'no change'", f"{bundle['naive_mae']:,.2f}")
 z.metric("Up/down accuracy", f"{bundle['direction']:.0%}")
 if bundle["mae"] >= bundle["naive_mae"]:
     st.warning("This model does not beat simply assuming the price stays the same.")
-st.line_chart(bundle["test"])
+test = bundle["test"].rename_axis("Date").reset_index()
+test = test.melt("Date", var_name="Line", value_name="Price")
+st.altair_chart(alt.Chart(test).mark_line().encode(
+    x="Date:T",
+    y=alt.Y("Price:Q", scale=alt.Scale(zero=False)),
+    color="Line:N",
+))
 st.caption(f"Test period: final 20% of data. Model data up to {bundle['trained_to']}.")
