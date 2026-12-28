@@ -62,7 +62,7 @@ def live_panel():
     st.caption(f"Prediction is for the trading session after {df.index[-1]:%d %b %Y}. "
                "Yahoo data can be delayed.")
 
-        if not intraday.empty:
+    if not intraday.empty:
         st.subheader("Latest session")
         data = intraday["Close"].reset_index(drop=True).reset_index()
         data.columns = ["Minute", "Price"]
